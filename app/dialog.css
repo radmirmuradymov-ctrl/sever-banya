@@ -1,0 +1,31 @@
+.closeDialog,.expand{position:absolute;right:22px;top:22px;background:#151f20b8;z-index:3;color:var(--snow);border-color:#fffa;height:48px;width:48px}
+.expand{right:auto;left:22px}
+.series{position:relative;isolation:isolate;background:var(--coal);min-height:440px;overflow:hidden;touch-action:pan-y pinch-zoom}
+.currentFrame{position:absolute;inset:0;animation:revealPhoto .55s var(--ease) both}
+.currentFrame img{object-position:55% center}
+.seriesBar{display:flex;position:absolute;inset:auto 0 0;justify-content:space-between;align-items:center;padding:62px 24px 24px;background:linear-gradient(transparent,#070e11a8);gap:14px}
+.seriesBar .round{border-color:#fffa;background-color:#151f204d}
+.seriesTicks{display:flex;max-width:65%}
+.seriesTicks button{display:flex;align-items:center;width:40px;min-height:44px;padding:3px}
+.seriesTicks button:before{content:'';height:2px;width:100%;background:#ffffff75}
+.seriesTicks [aria-pressed=true]::before{background:white}
+.lightbox{width:100%;height:100dvh;background:#0d1111}
+.series.large{height:100dvh;min-height:0;touch-action:pinch-zoom}
+.large .seriesBar{margin:auto;padding:14px var(--gutter) max(24px,env(safe-area-inset-bottom));max-width:1200px;background:none;font-size:var(--copy);text-align:center;font-weight:var(--label-weight)}
+.large .currentFrame{inset:6vh var(--gutter) 98px}
+.large img{object-fit:contain;object-position:center}
+@keyframes revealPhoto{from{opacity:.3;transform:scale(1.035)}}
+@media(max-width:760px){
+  .series:not(.large){min-height:0;height:44svh}
+  .closeDialog,.expand{top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px}
+  .expand{right:auto;left:14px}
+  .seriesBar{padding:40px 16px 16px}
+  .large .seriesBar{padding-bottom:max(28px,env(safe-area-inset-bottom));font-size:var(--caption)}
+  .large .currentFrame{inset:72px 0 104px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .series.large .currentFrame{inset:0 76px}
+  .series.large .seriesBar{bottom:42%;padding:12px}
+  .large .seriesBar span{display:none}
+  .lightbox .closeDialog{right:12px;top:12px}
+}

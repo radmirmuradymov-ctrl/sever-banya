@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --coal:#121716; --pine:#202c29; --snow:#f9f6ef; --paper:#e9e7df;
+  --muted:#d0d4cf; --rule:rgba(242,244,237,.24);
+  --sans:'Manrope Variable',Arial,sans-serif;
+  --headline-weight:560;
+  --copy:clamp(18px,1.28vw,21px);
+  --caption:clamp(16px,1.16vw,19px);
+  --ui:clamp(16px,1.12vw,18px);
+  --label-weight:540;
+  --gutter:clamp(24px,5.15vw,120px); --section:clamp(78px,9.2vw,190px);
+  --ease:cubic-bezier(.2,.74,.2,1);
+}
+html{background:var(--coal);color:var(--snow);font: 500 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure,ul,fieldset,dialog{margin:0;padding:0}
+body{overflow-x:clip;font-size:var(--copy)}
+/* Сглаживание светлых надписей на тёмном фоне при обычной плотности экрана. */
+@media screen and (max-resolution:1.5dppx){
+  #houses>p,#map .sectionHead,#contacts p,dialog p,#booking aside>p{backface-visibility:hidden}
+}
+a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit}
+button:disabled{cursor:default}
+button,a{transition:background .3s,color .3s,border-color .3s,opacity .3s}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img,svg{display:block}img{width:100%;height:100%;object-fit:cover} svg{flex:none}
+h1,h2,h3{font-family:var(--sans);font-weight:var(--headline-weight);line-height:1.08;letter-spacing:-.029em;word-spacing:.03em}
+h2{font-size:clamp(48px,5.45vw,112px);text-wrap:balance}h3{font-size:clamp(34px,3.65vw,74px)}
+::selection{background:#c6b595;color:var(--coal)}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:none;background:var(--coal);color:var(--snow);margin:auto;overscroll-behavior:contain;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(6 11 13 / .81);backdrop-filter:blur(8px)}
+dialog[open],dialog[open]::backdrop{animation:openScene .38s var(--ease) both}
+dialog[open][data-closing],dialog[open][data-closing]::backdrop{animation:closeScene .22s ease-out forwards}
+@keyframes openScene{from{opacity:0}to{opacity:1}}
+@keyframes closeScene{to{opacity:0}}
+.round{height:54px;width:54px;display:inline-grid;place-items:center;border-radius:100%;border:1px solid var(--rule);flex:none}
+.round svg{width:24px;height:24px}
+.round:disabled{opacity:.4}
+.action{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;min-height:56px;padding:0 26px;background:var(--snow);color:var(--coal);font-weight:620;font-size:var(--ui);border-radius:2px}
+.action svg,.link svg{transition:transform .45s var(--ease)}
+.link{display:inline-flex;align-items:center;min-height:44px;gap:18px;font-size:var(--ui);font-weight:580;border-bottom:1px solid var(--rule)}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 var(--gutter) clamp(32px,4vw,72px)}
+@media(hover:hover){
+  .round:enabled:hover,a.round:hover{background:var(--snow);color:var(--coal)}
+  .action:hover{background:#ded9ce}
+  .action:hover svg,.link:hover svg{transform:translateX(5px)}
+  .link:hover{border-color:currentColor}
+}
+@media(max-width:760px){
+  :root{--gutter:clamp(20px,5.6vw,36px);--copy:16px;--caption:15px;--ui:16px}
+  h2{font-size:clamp(35px,9.35vw,62px)}
+  .round{width:44px;height:44px}
+  .round svg{width:20px;height:20px}
+  .action{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
