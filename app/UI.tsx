@@ -16,9 +16,8 @@ export function Icon({name,size=22}:{name:keyof typeof paths,size?:number}){
   return <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
 }
 export function Pine(){
-  return <svg aria-hidden="true" viewBox="0 0 40 51" width="40" height="51" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round">
-    <path d="m12 19 8-12 8 12M7 29 20 14l13 15M4 38l16-16 16 16M1 47l19-17 19 17M20 7v44"/>
-    <path d="M20 0v5M17.5 2.5h5"/>
+  return <svg aria-hidden="true" viewBox="0 0 44 52" width="44" height="52" fill="currentColor">
+    <path d="M22 0 37 22 22 10 7 22ZM22 16 41 37 22 26 3 37ZM22 32 44 52 22 42 0 52Z"/>
   </svg>
 }
 export function ImageView({name,small=false,eager=false,decor=false,className}:{name:Photo,small?:boolean,eager?:boolean,decor?:boolean,className?:string}){
@@ -26,11 +25,14 @@ export function ImageView({name,small=false,eager=false,decor=false,className}:{
 }
 
 export function useSwipe(next:(direction:number)=>void){
-  const touch=useRef([0,0])
+  const touch=useRef<[number,number]|null>(null)
   return {
-    onTouchStart:(e:TouchEvent)=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]},
+    onTouchStart:(e:TouchEvent)=>{touch.current=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},
+    onTouchCancel:()=>{touch.current=null},
     onTouchEnd:(e:TouchEvent)=>{
+      if(!touch.current)return
       const dx=e.changedTouches[0].clientX-touch.current[0],dy=e.changedTouches[0].clientY-touch.current[1]
+      touch.current=null
       if (Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4) next(dx<0?1:-1)
     }
   }

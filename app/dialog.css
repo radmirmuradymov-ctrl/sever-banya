@@ -13,7 +13,7 @@
 .series.large{height:100dvh;min-height:0;touch-action:pinch-zoom}
 .large .seriesBar{margin:auto;padding:14px var(--gutter) max(24px,env(safe-area-inset-bottom));max-width:1200px;background:none;font-size:var(--copy);text-align:center;font-weight:var(--label-weight)}
 .large .currentFrame{inset:6vh var(--gutter) 98px}
-.large img{object-fit:contain;object-position:center}
+.large img{object-fit:scale-down;object-position:center}
 @keyframes revealPhoto{from{opacity:.3;transform:scale(1.035)}}
 @media(max-width:760px){
   .series:not(.large){min-height:0;height:44svh}

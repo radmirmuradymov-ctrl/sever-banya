@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/manrope'
+import '@fontsource-variable/cormorant-garamond'
 import 'lenis/dist/lenis.css'
 import './global.css'
 import { brand } from './content'

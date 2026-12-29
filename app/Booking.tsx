@@ -1,10 +1,10 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useState, useRef} from 'react'
 import {houses, services, schedule, guestsText, hourText, rub} from './content'
 import {available, firstAvailable, localDay, monthStart, starts, clock, prettyDay, calculate} from './availability'
-import {Icon,Dialog,ImageView} from './UI'
+import {Icon,Dialog} from './UI'
 import s from './Booking.module.css'
 
-type Panel = {index:number,choose:(value:number)=>void}
+type Panel = {index:number,choose:(value:number)=>void,extras:number[],toggleExtra:(i:number)=>void}
 function Calendar({index,hours,now,selected,select}:{index:number,hours:number,now:Date,selected:Date|null,select:(date:Date)=>void}){
   const [month,change]=useState(()=>monthStart(selected||now))
   const next=monthStart(month,1)
@@ -28,12 +28,18 @@ function Calendar({index,hours,now,selected,select}:{index:number,hours:number,n
   </div>
 }
 
-function Form({index,choose,now}:Panel & {now:Date}){
+function Form({index,choose,now,extras,toggleExtra}:Panel & {now:Date}){
   const house=houses[index]
   const [count,setCount]=useState(schedule.initialGuests)
   const guests=Math.min(count,house.capacity)
   const [hours,setHours]=useState(schedule.hours[1]??schedule.hours[0])
-  const [extras,setExtras]=useState<number[]>([])
+  const estimate=useRef<HTMLElement>(null)
+  const [showJump,setShowJump]=useState(true)
+  useEffect(()=>{
+    const observer=new IntersectionObserver(([entry])=>setShowJump(!entry.isIntersecting),{rootMargin:'0px 0px -80px 0px'})
+    observer.observe(estimate.current!)
+    return ()=>observer.disconnect()
+  },[])
   const [day,setDay]=useState<Date|null>(null)
   const [start,setStart]=useState<number|null>(null)
   const [receipt,review]=useState(false)
@@ -52,6 +58,7 @@ function Form({index,choose,now}:Panel & {now:Date}){
     <div className={s.total} aria-live="polite"><span>Итого</span><strong>{rub(total)}</strong></div>
   </div>
   return <div className={s.form}>
+    <a className={s.jump} data-hidden={!showJump} href="#estimate"><span>К расчёту</span><strong>{rub(total)}</strong><Icon name="down" size={19}/></a>
     <div className={s.left}>
       <div className={s.field}>
         <label htmlFor="house">Банный дом</label>
@@ -89,19 +96,18 @@ function Form({index,choose,now}:Panel & {now:Date}){
       <fieldset className={s.options}>
         <legend>Дополнительные услуги</legend>
         {services.map((service,i)=><label key={service.name}>
-          <input type="checkbox" checked={extras.includes(i)} onChange={()=>setExtras(prev=>prev.includes(i)?prev.filter(n=>n!==i):[...prev,i])}/>
+          <input type="checkbox" checked={extras.includes(i)} onChange={()=>toggleExtra(i)}/>
           <span><Icon name="check" size={15}/></span>
           {service.name}<small>{rub(service.price)}{service.unit==='за гостя'?' × '+guests:''}</small>
         </label>)}
       </fieldset>
     </div>
-    <aside className={s.card}>
-      <div className={s.thumb}><ImageView key={index} name={house.photos[0]} small decor/></div>
+    <aside className={s.card} ref={estimate} id="estimate">
       {summary}
       <button className="action" disabled={!selected} onClick={()=>review(true)}>Посмотреть итог <Icon name="next"/></button>
-      <p>Деморасчёт без оплаты и отправки заявки.</p>
+      <p>Аренда за весь дом. Оплата не требуется.</p>
     </aside>
-    {receipt&&<Dialog label="Итог бронирования" className={s.receipt} onClose={()=>review(false)}>
+    {receipt&&<Dialog label="Стоимость отдыха" className={s.receipt} onClose={()=>review(false)}>
       <p>Предварительный расчёт</p>
       {summary}
       <p>Это демонстрация. Бронь не создана, деньги не списаны.</p>
@@ -110,7 +116,7 @@ function Form({index,choose,now}:Panel & {now:Date}){
   </div>
 }
 
-export function Booking({index,choose}:Panel){
+export function Booking(props:Panel){
   const [now,refresh]=useState<Date|null>(null)
   useEffect(()=>{
     refresh(new Date())
@@ -119,9 +125,9 @@ export function Booking({index,choose}:Panel){
   },[])
   return <section className={s.booking} id="booking" data-light="">
     <div className={s.head}>
-      <h2>Бронирование</h2>
-      <p>Тарифы и свободные даты указаны для демонстрации. Реальную бронь оформить нельзя.</p>
+      <h2>Даты и цены</h2>
+      <p>Цены и даты для примера. Можно рассчитать стоимость, но оформить бронь нельзя.</p>
     </div>
-    {now?<Form {...{index,choose,now}}/>:<div className={s.loading} aria-busy="true"/>}
+    {now?<Form {...props} now={now}/>:<div className={s.loading} aria-busy="true"/>}
   </section>
 }

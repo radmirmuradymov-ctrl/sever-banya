@@ -3,13 +3,13 @@ export const brand = {
   name: 'СЕВЕР',
   subtitle: 'Загородные бани на дровах',
   intro: ['Из парной', 'виден лес'],
-  note: 'Между заходами можно выйти на мороз, а потом согреться в чане на террасе.',
+  note: 'За стеклом снег, под ногами тёплое дерево. Между заходами можно выйти на террасу к горячему чану.',
   contacts: { phone: '', email: '', address: '' },
   footer: 'Демонстрационный проект. Изображения созданы с помощью ИИ.',
 }
 export const navigation = [
   ['about','О комплексе'], ['houses','Банные дома'], ['map','Территория'],
-  ['services','Услуги'], ['gallery','Галерея'], ['contacts','Контакты']
+  ['services','Услуги'], ['gallery','Галерея'], ['contacts',Object.values(brand.contacts).some(Boolean)?'Контакты':'О проекте']
 ]
 export const images = {
   dusk: 'Освещённая тропинка в ночном лесу',
@@ -40,8 +40,8 @@ export const pathOf = (name:Photo, small=false) => {
 }
 export const scene = {
   night:'wide', day:'wideDay', mobileNight:'phone', mobileDay:'phoneDay',
-  steamRoom:'sauna', mobileRoom:'saunaPhone', aerial:'map', final:'dusk',
-  gallery: ['rest','oak','hero','fire','sauna','tea','hall','tub'],
+  steamRoom:'sauna', mobileRoom:'saunaPhone', aerial:'map', final:'fire',
+  gallery: ['rest','oak','dusk','fire','sauna','tea','hall','tub'],
 } satisfies Record<string,Photo|Photo[]>
 export type House = {
   name:string, capacity:number, rate:number, photos:Photo[], about:string,
