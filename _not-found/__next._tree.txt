@@ -1,4 +1,4 @@
-:HL["/sever-banya/_next/static/css/7d1a1f1f8c3ea218.css","style"]
+:HL["/sever-banya/_next/static/css/31adb1106fa4427a.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"X-ST6gicMTdWKwgk-MLej","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WzObWlP0C18XV_k8016S1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
